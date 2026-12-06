@@ -12,3 +12,5 @@ Así mismo lo use pa' redactar las evidencias de salida en txt.
 ME CANSÉ DE USAR GUIONES :'v
 
 (Se usó ClaudeAi)
+
+deje la carpeta de practicandoJS por si acaso... (aquel dia se me fue la luz)
