@@ -1,0 +1,73 @@
+$ node ejercicio07/demo.js
+Base utilizada: ejercicio07/paquetes.sqlite
+
+Estado inicial:
+┌─────────┬────┬────────┬───────────────┐
+│ (index) │ id │ codigo │ estado        │
+├─────────┼────┼────────┼───────────────┤
+│ 0       │ 1  │ 'P001' │ 'recibido'    │
+│ 1       │ 2  │ 'P002' │ 'clasificado' │
+│ 2       │ 3  │ 'P003' │ 'despachado'  │
+└─────────┴────┴────────┴───────────────┘
+
+===== id 1 de recibido a clasificado (permitido) =====
+Resultado: {"resultado":"actualizado","id":1,"estadoAnterior":"recibido","estadoNuevo":"clasificado"}
+┌─────────┬────┬────────┬───────────────┐
+│ (index) │ id │ codigo │ estado        │
+├─────────┼────┼────────┼───────────────┤
+│ 0       │ 1  │ 'P001' │ 'clasificado' │
+│ 1       │ 2  │ 'P002' │ 'clasificado' │
+│ 2       │ 3  │ 'P003' │ 'despachado'  │
+└─────────┴────┴────────┴───────────────┘
+
+===== id 2 de clasificado a recibido (retroceso) =====
+Resultado: {"resultado":"transicion_invalida","id":2,"estadoActual":"clasificado","estadoSolicitado":"recibido"}
+┌─────────┬────┬────────┬───────────────┐
+│ (index) │ id │ codigo │ estado        │
+├─────────┼────┼────────┼───────────────┤
+│ 0       │ 1  │ 'P001' │ 'clasificado' │
+│ 1       │ 2  │ 'P002' │ 'clasificado' │
+│ 2       │ 3  │ 'P003' │ 'despachado'  │
+└─────────┴────┴────────┴───────────────┘
+
+===== id 999 inexistente =====
+Resultado: {"resultado":"no_encontrado","id":999}
+┌─────────┬────┬────────┬───────────────┐
+│ (index) │ id │ codigo │ estado        │
+├─────────┼────┼────────┼───────────────┤
+│ 0       │ 1  │ 'P001' │ 'clasificado' │
+│ 1       │ 2  │ 'P002' │ 'clasificado' │
+│ 2       │ 3  │ 'P003' │ 'despachado'  │
+└─────────┴────┴────────┴───────────────┘
+
+===== id 1 repetir clasificado (mismo estado) =====
+Resultado: {"resultado":"transicion_invalida","id":1,"estadoActual":"clasificado","estadoSolicitado":"clasificado"}
+┌─────────┬────┬────────┬───────────────┐
+│ (index) │ id │ codigo │ estado        │
+├─────────┼────┼────────┼───────────────┤
+│ 0       │ 1  │ 'P001' │ 'clasificado' │
+│ 1       │ 2  │ 'P002' │ 'clasificado' │
+│ 2       │ 3  │ 'P003' │ 'despachado'  │
+└─────────┴────┴────────┴───────────────┘
+
+===== id 3 de despachado a clasificado (retroceso) =====
+Resultado: {"resultado":"transicion_invalida","id":3,"estadoActual":"despachado","estadoSolicitado":"clasificado"}
+┌─────────┬────┬────────┬───────────────┐
+│ (index) │ id │ codigo │ estado        │
+├─────────┼────┼────────┼───────────────┤
+│ 0       │ 1  │ 'P001' │ 'clasificado' │
+│ 1       │ 2  │ 'P002' │ 'clasificado' │
+│ 2       │ 3  │ 'P003' │ 'despachado'  │
+└─────────┴────┴────────┴───────────────┘
+
+===== Argumentos inválidos =====
+Resultado: {"resultado":"argumentos_invalidos","errores":["id debe ser un entero positivo","nuevoEstado debe ser uno de: recibido, clasificado, despachado"]}
+┌─────────┬────┬────────┬───────────────┐
+│ (index) │ id │ codigo │ estado        │
+├─────────┼────┼────────┼───────────────┤
+│ 0       │ 1  │ 'P001' │ 'clasificado' │
+│ 1       │ 2  │ 'P002' │ 'clasificado' │
+│ 2       │ 3  │ 'P003' │ 'despachado'  │
+└─────────┴────┴────────┴───────────────┘
+
+Conexión cerrada

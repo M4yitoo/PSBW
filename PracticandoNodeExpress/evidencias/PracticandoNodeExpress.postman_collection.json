@@ -1,0 +1,1630 @@
+{
+  "info": {
+    "name": "PracticandoNodeExpress",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Ejercicio 01",
+      "item": [
+        {
+          "name": "Lote válido",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"segundos\": [\n    0,\n    65,\n    3661\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3001/api/duraciones",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3001",
+              "path": [
+                "api",
+                "duraciones"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Arreglo vacío",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"segundos\": []\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3001/api/duraciones",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3001",
+              "path": [
+                "api",
+                "duraciones"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Falta segundos",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3001/api/duraciones",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3001",
+              "path": [
+                "api",
+                "duraciones"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Entradas inválidas",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"segundos\": [\n    60,\n    -1,\n    \"90\",\n    2.5\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3001/api/duraciones",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3001",
+              "path": [
+                "api",
+                "duraciones"
+              ]
+            }
+          }
+        },
+        {
+          "name": "null y fuera de rango seguro",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"segundos\": [\n    null,\n    9007199254740992\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3001/api/duraciones",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3001",
+              "path": [
+                "api",
+                "duraciones"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Ejercicio 02",
+      "item": [
+        {
+          "name": "Ejemplo del enunciado",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"mediciones\": [\n    12,\n    18,\n    23,\n    30\n  ],\n  \"minimo\": 15,\n  \"maximo\": 25\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3002/api/estadisticas",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3002",
+              "path": [
+                "api",
+                "estadisticas"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Sin límites",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"mediciones\": [\n    1,\n    2,\n    2\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3002/api/estadisticas",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3002",
+              "path": [
+                "api",
+                "estadisticas"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Intervalo sin coincidencias",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"mediciones\": [\n    12,\n    18,\n    23,\n    30\n  ],\n  \"minimo\": 40,\n  \"maximo\": 50\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3002/api/estadisticas",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3002",
+              "path": [
+                "api",
+                "estadisticas"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Límites invertidos",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"mediciones\": [\n    12,\n    18\n  ],\n  \"minimo\": 25,\n  \"maximo\": 15\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3002/api/estadisticas",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3002",
+              "path": [
+                "api",
+                "estadisticas"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Dato de tipo incorrecto",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"mediciones\": [\n    12,\n    \"18\",\n    23\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3002/api/estadisticas",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3002",
+              "path": [
+                "api",
+                "estadisticas"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Límite como cadena",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"mediciones\": [\n    12\n  ],\n  \"minimo\": \"10\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3002/api/estadisticas",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3002",
+              "path": [
+                "api",
+                "estadisticas"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Ejercicio 03",
+      "item": [
+        {
+          "name": "Caso válido",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"latitud\": 19.54,\n  \"longitud\": -96.92\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3003/api/coordenadas",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3003",
+              "path": [
+                "api",
+                "coordenadas"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Extremos máximos",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"latitud\": 90,\n  \"longitud\": 180\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3003/api/coordenadas",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3003",
+              "path": [
+                "api",
+                "coordenadas"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Extremos mínimos",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"latitud\": -90,\n  \"longitud\": -180\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3003/api/coordenadas",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3003",
+              "path": [
+                "api",
+                "coordenadas"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Errores en ambos campos (rango y tipo)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"latitud\": 91,\n  \"longitud\": \"10\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3003/api/coordenadas",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3003",
+              "path": [
+                "api",
+                "coordenadas"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Ambos campos ausentes",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3003/api/coordenadas",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3003",
+              "path": [
+                "api",
+                "coordenadas"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Ejercicio 04",
+      "item": [
+        {
+          "name": "División 12/3",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3004/api/operaciones/division?a=12&b=3",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3004",
+              "path": [
+                "api",
+                "operaciones",
+                "division"
+              ],
+              "query": [
+                {
+                  "key": "a",
+                  "value": "12"
+                },
+                {
+                  "key": "b",
+                  "value": "3"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Raíz de 81",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3004/api/operaciones/raiz?valor=81",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3004",
+              "path": [
+                "api",
+                "operaciones",
+                "raiz"
+              ],
+              "query": [
+                {
+                  "key": "valor",
+                  "value": "81"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Falta parámetro b",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3004/api/operaciones/division?a=12",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3004",
+              "path": [
+                "api",
+                "operaciones",
+                "division"
+              ],
+              "query": [
+                {
+                  "key": "a",
+                  "value": "12"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Parámetro vacío",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3004/api/operaciones/division?a=&b=2",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3004",
+              "path": [
+                "api",
+                "operaciones",
+                "division"
+              ],
+              "query": [
+                {
+                  "key": "a",
+                  "value": ""
+                },
+                {
+                  "key": "b",
+                  "value": "2"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Parámetro repetido",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3004/api/operaciones/division?a=1&a=2&b=2",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3004",
+              "path": [
+                "api",
+                "operaciones",
+                "division"
+              ],
+              "query": [
+                {
+                  "key": "a",
+                  "value": "1"
+                },
+                {
+                  "key": "a",
+                  "value": "2"
+                },
+                {
+                  "key": "b",
+                  "value": "2"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Parámetro no numérico",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3004/api/operaciones/raiz?valor=abc",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3004",
+              "path": [
+                "api",
+                "operaciones",
+                "raiz"
+              ],
+              "query": [
+                {
+                  "key": "valor",
+                  "value": "abc"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Parámetro no finito",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3004/api/operaciones/raiz?valor=Infinity",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3004",
+              "path": [
+                "api",
+                "operaciones",
+                "raiz"
+              ],
+              "query": [
+                {
+                  "key": "valor",
+                  "value": "Infinity"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "División entre cero",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3004/api/operaciones/division?a=5&b=0",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3004",
+              "path": [
+                "api",
+                "operaciones",
+                "division"
+              ],
+              "query": [
+                {
+                  "key": "a",
+                  "value": "5"
+                },
+                {
+                  "key": "b",
+                  "value": "0"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Raíz de un negativo",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3004/api/operaciones/raiz?valor=-4",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3004",
+              "path": [
+                "api",
+                "operaciones",
+                "raiz"
+              ],
+              "query": [
+                {
+                  "key": "valor",
+                  "value": "-4"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Ruta inexistente",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3004/api/operaciones/potencia",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3004",
+              "path": [
+                "api",
+                "operaciones",
+                "potencia"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Ejercicio 09",
+      "item": [
+        {
+          "name": "Ejemplo página 1",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3009/api/registros?estacion=Norte&minimo=12&maximo=20&pagina=1&limite=2",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3009",
+              "path": [
+                "api",
+                "registros"
+              ],
+              "query": [
+                {
+                  "key": "estacion",
+                  "value": "Norte"
+                },
+                {
+                  "key": "minimo",
+                  "value": "12"
+                },
+                {
+                  "key": "maximo",
+                  "value": "20"
+                },
+                {
+                  "key": "pagina",
+                  "value": "1"
+                },
+                {
+                  "key": "limite",
+                  "value": "2"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Ejemplo página 2",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3009/api/registros?estacion=Norte&minimo=12&maximo=20&pagina=2&limite=2",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3009",
+              "path": [
+                "api",
+                "registros"
+              ],
+              "query": [
+                {
+                  "key": "estacion",
+                  "value": "Norte"
+                },
+                {
+                  "key": "minimo",
+                  "value": "12"
+                },
+                {
+                  "key": "maximo",
+                  "value": "20"
+                },
+                {
+                  "key": "pagina",
+                  "value": "2"
+                },
+                {
+                  "key": "limite",
+                  "value": "2"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Estación sin distinguir mayúsculas",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3009/api/registros?estacion=nORTE&limite=20",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3009",
+              "path": [
+                "api",
+                "registros"
+              ],
+              "query": [
+                {
+                  "key": "estacion",
+                  "value": "nORTE"
+                },
+                {
+                  "key": "limite",
+                  "value": "20"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Sin filtros (predeterminados)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3009/api/registros",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3009",
+              "path": [
+                "api",
+                "registros"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Filtros sin coincidencias",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3009/api/registros?estacion=Este",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3009",
+              "path": [
+                "api",
+                "registros"
+              ],
+              "query": [
+                {
+                  "key": "estacion",
+                  "value": "Este"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Página fuera del rango",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3009/api/registros?estacion=Norte&pagina=9",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3009",
+              "path": [
+                "api",
+                "registros"
+              ],
+              "query": [
+                {
+                  "key": "estacion",
+                  "value": "Norte"
+                },
+                {
+                  "key": "pagina",
+                  "value": "9"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Límites invertidos",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3009/api/registros?minimo=30&maximo=10",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3009",
+              "path": [
+                "api",
+                "registros"
+              ],
+              "query": [
+                {
+                  "key": "minimo",
+                  "value": "30"
+                },
+                {
+                  "key": "maximo",
+                  "value": "10"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "minimo vacío",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3009/api/registros?minimo=",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3009",
+              "path": [
+                "api",
+                "registros"
+              ],
+              "query": [
+                {
+                  "key": "minimo",
+                  "value": ""
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "maximo repetido",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3009/api/registros?maximo=10&maximo=20",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3009",
+              "path": [
+                "api",
+                "registros"
+              ],
+              "query": [
+                {
+                  "key": "maximo",
+                  "value": "10"
+                },
+                {
+                  "key": "maximo",
+                  "value": "20"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "minimo no numérico",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3009/api/registros?minimo=frio",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3009",
+              "path": [
+                "api",
+                "registros"
+              ],
+              "query": [
+                {
+                  "key": "minimo",
+                  "value": "frio"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Paginación inválida (pagina 0)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3009/api/registros?pagina=0",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3009",
+              "path": [
+                "api",
+                "registros"
+              ],
+              "query": [
+                {
+                  "key": "pagina",
+                  "value": "0"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Paginación inválida (limite 21)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3009/api/registros?limite=21",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3009",
+              "path": [
+                "api",
+                "registros"
+              ],
+              "query": [
+                {
+                  "key": "limite",
+                  "value": "21"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Paginación inválida (pagina 1.5)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3009/api/registros?pagina=1.5",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3009",
+              "path": [
+                "api",
+                "registros"
+              ],
+              "query": [
+                {
+                  "key": "pagina",
+                  "value": "1.5"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Consulta sobre copia de prueba sin tabla registros",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3009/api/registros",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3009",
+              "path": [
+                "api",
+                "registros"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Ejercicio 10",
+      "item": [
+        {
+          "name": "Registro de D'Angelo",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"D'Angelo\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3010/api/etiquetas",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3010",
+              "path": [
+                "api",
+                "etiquetas"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Búsqueda de D'Angelo (comilla)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3010/api/etiquetas?buscar=D%27Angelo",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3010",
+              "path": [
+                "api",
+                "etiquetas"
+              ],
+              "query": [
+                {
+                  "key": "buscar",
+                  "value": "D'Angelo"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Segundo registro del mismo nombre",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"D'Angelo\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3010/api/etiquetas",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3010",
+              "path": [
+                "api",
+                "etiquetas"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Petición correcta después del error",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3010/api/etiquetas",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3010",
+              "path": [
+                "api",
+                "etiquetas"
+              ]
+            }
+          }
+        },
+        {
+          "name": "PATCH id 999",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Verde\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3010/api/etiquetas/999",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3010",
+              "path": [
+                "api",
+                "etiquetas",
+                "999"
+              ]
+            }
+          }
+        },
+        {
+          "name": "DELETE id 999",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3010/api/etiquetas/999",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3010",
+              "path": [
+                "api",
+                "etiquetas",
+                "999"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Nombre vacío",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"   \"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3010/api/etiquetas",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3010",
+              "path": [
+                "api",
+                "etiquetas"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Nombre de tipo incorrecto",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": 5\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3010/api/etiquetas",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3010",
+              "path": [
+                "api",
+                "etiquetas"
+              ]
+            }
+          }
+        },
+        {
+          "name": "id inválido",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Verde\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3010/api/etiquetas/abc",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3010",
+              "path": [
+                "api",
+                "etiquetas",
+                "abc"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Petición correcta después de los errores",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Verde\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3010/api/etiquetas",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3010",
+              "path": [
+                "api",
+                "etiquetas"
+              ]
+            }
+          }
+        },
+        {
+          "name": "PATCH existente",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Azul marino\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3010/api/etiquetas/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3010",
+              "path": [
+                "api",
+                "etiquetas",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "PATCH a nombre repetido",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Naranja\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3010/api/etiquetas/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3010",
+              "path": [
+                "api",
+                "etiquetas",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "DELETE existente",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3010/api/etiquetas/2",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3010",
+              "path": [
+                "api",
+                "etiquetas",
+                "2"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Ruta inexistente",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3010/api/otra",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3010",
+              "path": [
+                "api",
+                "otra"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

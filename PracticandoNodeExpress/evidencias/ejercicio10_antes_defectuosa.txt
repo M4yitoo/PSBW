@@ -1,0 +1,36 @@
+Ejecución de app_defectuosa.cjs (sin cambios) sobre una base recién creada con init.cjs.
+Se usa como referencia de las fallas antes de corregirlas en app.cjs.
+
+$ node ejercicio10/init.cjs
+Etiquetas preparadas
+$ node ejercicio10/app_defectuosa.cjs
+Ejercicio 10: puerto 3010
+
+--- POST /api/etiquetas {"nombre":"Azul"}            (nombre repetido)
+{"mensaje":"Etiqueta registrada"}  [HTTP 201]
+    consola del servidor: SQLITE_CONSTRAINT: UNIQUE constraint failed: etiquetas.nombre
+    -> Falla 2: responde 201 antes de conocer el resultado del INSERT, aunque el INSERT falló.
+
+--- PATCH /api/etiquetas/999 {"nombre":"Verde"}      (id inexistente)
+{"mensaje":"Etiqueta actualizada"}  [HTTP 200]
+    -> Falla 3: anuncia éxito sin revisar filas afectadas.
+
+--- DELETE /api/etiquetas/999                        (id inexistente)
+[HTTP 204]
+    -> Falla 3: anuncia éxito sin revisar filas afectadas.
+
+--- POST /api/etiquetas {"nombre":"D'Angelo"}
+{"mensaje":"Etiqueta registrada"}  [HTTP 201]
+    -> No devuelve id ni nombre.
+
+--- GET /api/etiquetas?buscar=D'Angelo
+(sin respuesta, conexión cerrada)  [HTTP 000]
+    consola del servidor:
+    Error: SQLITE_ERROR: near "Angelo": syntax error
+    --> in Database#all("SELECT * FROM etiquetas WHERE nombre LIKE '%D'Angelo%' ORDER BY id", ...)
+    -> Falla 1: el texto se concatena dentro del SQL y la comilla rompe la consulta.
+    -> Falla 4: el throw dentro del callback termina el proceso.
+
+--- GET /api/etiquetas                               (petición correcta después del error)
+(sin respuesta)  [HTTP 000]
+    -> Falla 4: el servidor ya no está en ejecución y no atiende la siguiente petición.

@@ -1,0 +1,250 @@
+### ===== Ejercicio 01 =====
+
+### Lote válido
+POST http://localhost:3001/api/duraciones
+Content-Type: application/json
+
+{"segundos":[0,65,3661]}
+
+### Arreglo vacío
+POST http://localhost:3001/api/duraciones
+Content-Type: application/json
+
+{"segundos":[]}
+
+### Falta segundos
+POST http://localhost:3001/api/duraciones
+Content-Type: application/json
+
+{}
+
+### Entradas inválidas
+POST http://localhost:3001/api/duraciones
+Content-Type: application/json
+
+{"segundos":[60,-1,"90",2.5]}
+
+### null y fuera de rango seguro
+POST http://localhost:3001/api/duraciones
+Content-Type: application/json
+
+{"segundos":[null,9007199254740992]}
+
+### ===== Ejercicio 02 =====
+
+### Ejemplo del enunciado
+POST http://localhost:3002/api/estadisticas
+Content-Type: application/json
+
+{"mediciones":[12,18,23,30],"minimo":15,"maximo":25}
+
+### Sin límites
+POST http://localhost:3002/api/estadisticas
+Content-Type: application/json
+
+{"mediciones":[1,2,2]}
+
+### Intervalo sin coincidencias
+POST http://localhost:3002/api/estadisticas
+Content-Type: application/json
+
+{"mediciones":[12,18,23,30],"minimo":40,"maximo":50}
+
+### Límites invertidos
+POST http://localhost:3002/api/estadisticas
+Content-Type: application/json
+
+{"mediciones":[12,18],"minimo":25,"maximo":15}
+
+### Dato de tipo incorrecto
+POST http://localhost:3002/api/estadisticas
+Content-Type: application/json
+
+{"mediciones":[12,"18",23]}
+
+### Límite como cadena
+POST http://localhost:3002/api/estadisticas
+Content-Type: application/json
+
+{"mediciones":[12],"minimo":"10"}
+
+### ===== Ejercicio 03 =====
+
+### Caso válido
+POST http://localhost:3003/api/coordenadas
+Content-Type: application/json
+
+{"latitud":19.54,"longitud":-96.92}
+
+### Extremos máximos
+POST http://localhost:3003/api/coordenadas
+Content-Type: application/json
+
+{"latitud":90,"longitud":180}
+
+### Extremos mínimos
+POST http://localhost:3003/api/coordenadas
+Content-Type: application/json
+
+{"latitud":-90,"longitud":-180}
+
+### Errores en ambos campos (rango y tipo)
+POST http://localhost:3003/api/coordenadas
+Content-Type: application/json
+
+{"latitud":91,"longitud":"10"}
+
+### Ambos campos ausentes
+POST http://localhost:3003/api/coordenadas
+Content-Type: application/json
+
+{}
+
+### ===== Ejercicio 04 =====
+
+### División 12/3
+GET http://localhost:3004/api/operaciones/division?a=12&b=3
+
+### Raíz de 81
+GET http://localhost:3004/api/operaciones/raiz?valor=81
+
+### Falta parámetro b
+GET http://localhost:3004/api/operaciones/division?a=12
+
+### Parámetro vacío
+GET http://localhost:3004/api/operaciones/division?a=&b=2
+
+### Parámetro repetido
+GET http://localhost:3004/api/operaciones/division?a=1&a=2&b=2
+
+### Parámetro no numérico
+GET http://localhost:3004/api/operaciones/raiz?valor=abc
+
+### Parámetro no finito
+GET http://localhost:3004/api/operaciones/raiz?valor=Infinity
+
+### División entre cero
+GET http://localhost:3004/api/operaciones/division?a=5&b=0
+
+### Raíz de un negativo
+GET http://localhost:3004/api/operaciones/raiz?valor=-4
+
+### Ruta inexistente
+GET http://localhost:3004/api/operaciones/potencia
+
+### ===== Ejercicio 09 =====
+
+### Ejemplo página 1
+GET http://localhost:3009/api/registros?estacion=Norte&minimo=12&maximo=20&pagina=1&limite=2
+
+### Ejemplo página 2
+GET http://localhost:3009/api/registros?estacion=Norte&minimo=12&maximo=20&pagina=2&limite=2
+
+### Estación sin distinguir mayúsculas
+GET http://localhost:3009/api/registros?estacion=nORTE&limite=20
+
+### Sin filtros (predeterminados)
+GET http://localhost:3009/api/registros
+
+### Filtros sin coincidencias
+GET http://localhost:3009/api/registros?estacion=Este
+
+### Página fuera del rango
+GET http://localhost:3009/api/registros?estacion=Norte&pagina=9
+
+### Límites invertidos
+GET http://localhost:3009/api/registros?minimo=30&maximo=10
+
+### minimo vacío
+GET http://localhost:3009/api/registros?minimo=
+
+### maximo repetido
+GET http://localhost:3009/api/registros?maximo=10&maximo=20
+
+### minimo no numérico
+GET http://localhost:3009/api/registros?minimo=frio
+
+### Paginación inválida (pagina 0)
+GET http://localhost:3009/api/registros?pagina=0
+
+### Paginación inválida (limite 21)
+GET http://localhost:3009/api/registros?limite=21
+
+### Paginación inválida (pagina 1.5)
+GET http://localhost:3009/api/registros?pagina=1.5
+
+### ===== Ejercicio 09 (error controlado) =====
+
+### Consulta sobre copia de prueba sin tabla registros
+GET http://localhost:3009/api/registros
+
+### ===== Ejercicio 10 =====
+
+### Registro de D'Angelo
+POST http://localhost:3010/api/etiquetas
+Content-Type: application/json
+
+{"nombre":"D'Angelo"}
+
+### Búsqueda de D'Angelo (comilla)
+GET http://localhost:3010/api/etiquetas?buscar=D'Angelo
+
+### Segundo registro del mismo nombre
+POST http://localhost:3010/api/etiquetas
+Content-Type: application/json
+
+{"nombre":"D'Angelo"}
+
+### Petición correcta después del error
+GET http://localhost:3010/api/etiquetas
+
+### PATCH id 999
+PATCH http://localhost:3010/api/etiquetas/999
+Content-Type: application/json
+
+{"nombre":"Verde"}
+
+### DELETE id 999
+DELETE http://localhost:3010/api/etiquetas/999
+
+### Nombre vacío
+POST http://localhost:3010/api/etiquetas
+Content-Type: application/json
+
+{"nombre":"   "}
+
+### Nombre de tipo incorrecto
+POST http://localhost:3010/api/etiquetas
+Content-Type: application/json
+
+{"nombre":5}
+
+### id inválido
+PATCH http://localhost:3010/api/etiquetas/abc
+Content-Type: application/json
+
+{"nombre":"Verde"}
+
+### Petición correcta después de los errores
+POST http://localhost:3010/api/etiquetas
+Content-Type: application/json
+
+{"nombre":"Verde"}
+
+### PATCH existente
+PATCH http://localhost:3010/api/etiquetas/1
+Content-Type: application/json
+
+{"nombre":"Azul marino"}
+
+### PATCH a nombre repetido
+PATCH http://localhost:3010/api/etiquetas/1
+Content-Type: application/json
+
+{"nombre":"Naranja"}
+
+### DELETE existente
+DELETE http://localhost:3010/api/etiquetas/2
+
+### Ruta inexistente
+GET http://localhost:3010/api/otra

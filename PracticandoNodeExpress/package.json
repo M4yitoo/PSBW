@@ -1,0 +1,29 @@
+{
+  "name": "practicandonodeexpress",
+  "version": "1.0.0",
+  "description": "Tarea 3 PSBW: Practicando Node, Express y SQLite3",
+  "scripts": {
+    "preparar": "node material_apoyo/preparar.cjs 05 ejercicio05/muestras.sqlite && node material_apoyo/preparar.cjs 06 ejercicio06/observaciones.sqlite && node material_apoyo/preparar.cjs 07 ejercicio07/paquetes.sqlite && node material_apoyo/preparar.cjs 09 ejercicio09/registros.sqlite && node ejercicio10/init.cjs",
+    "ej01": "node ejercicio01/app.js",
+    "ej02": "node ejercicio02/app.js",
+    "ej03": "node ejercicio03/app.js",
+    "ej04": "node ejercicio04/app.js",
+    "ej05": "node ejercicio05/demo.js",
+    "ej06": "node ejercicio06/demo.js",
+    "ej07": "node ejercicio07/demo.js",
+    "ej08": "node ejercicio08/demo.js",
+    "ej09": "node ejercicio09/app.js",
+    "ej10": "node ejercicio10/app.cjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "express": "^5.3.0",
+    "sqlite3": "^5.1.7"
+  },
+  "allowScripts": {
+    "sqlite3@5.1.7": true
+  }
+}

@@ -1,0 +1,58 @@
+$ node ejercicio06/demo.js
+Base utilizada: ejercicio06/observaciones.sqlite
+
+===== Ejemplo del enunciado =====
+Entrada: {"categoria":"flora","texto":"hojas","pagina":2,"limite":2}
+Salida: {"total":5,"pagina":2,"limite":2,"datos":[{"id":6,"categoria":"flora","descripcion":"Hojas secas bajo el arbol","fecha":"2026-10-06"},{"id":10,"categoria":"flora","descripcion":"Hojas nuevas en el brote","fecha":"2026-10-10"}],"ids":[6,10]}
+┌─────────┬────┬───────────┬─────────────────────────────┬──────────────┐
+│ (index) │ id │ categoria │ descripcion                 │ fecha        │
+├─────────┼────┼───────────┼─────────────────────────────┼──────────────┤
+│ 0       │ 6  │ 'flora'   │ 'Hojas secas bajo el arbol' │ '2026-10-06' │
+│ 1       │ 10 │ 'flora'   │ 'Hojas nuevas en el brote'  │ '2026-10-10' │
+└─────────┴────┴───────────┴─────────────────────────────┴──────────────┘
+
+===== Valores predeterminados sin filtros =====
+Entrada: {}
+Salida: {"total":12,"pagina":1,"limite":5,"datos":[{"id":1,"categoria":"flora","descripcion":"Hojas pequeñas en la ladera","fecha":"2026-10-01"},{"id":2,"categoria":"fauna","descripcion":"Ave junto al sendero","fecha":"2026-10-02"},{"id":3,"categoria":"geologia","descripcion":"Roca porosa en el cauce","fecha":"2026-10-03"},{"id":4,"categoria":"flora","descripcion":"Hojas anchas cerca del rio","fecha":"2026-10-04"},{"id":5,"categoria":"fauna","descripcion":"Insecto sobre una rama","fecha":"2026-10-05"}],"ids":[1,2,3,4,5]}
+┌─────────┬────┬────────────┬───────────────────────────────┬──────────────┐
+│ (index) │ id │ categoria  │ descripcion                   │ fecha        │
+├─────────┼────┼────────────┼───────────────────────────────┼──────────────┤
+│ 0       │ 1  │ 'flora'    │ 'Hojas pequeñas en la ladera' │ '2026-10-01' │
+│ 1       │ 2  │ 'fauna'    │ 'Ave junto al sendero'        │ '2026-10-02' │
+│ 2       │ 3  │ 'geologia' │ 'Roca porosa en el cauce'     │ '2026-10-03' │
+│ 3       │ 4  │ 'flora'    │ 'Hojas anchas cerca del rio'  │ '2026-10-04' │
+│ 4       │ 5  │ 'fauna'    │ 'Insecto sobre una rama'      │ '2026-10-05' │
+└─────────┴────┴────────────┴───────────────────────────────┴──────────────┘
+
+===== Solo categoria geologia =====
+Entrada: {"categoria":"geologia"}
+Salida: {"total":3,"pagina":1,"limite":5,"datos":[{"id":3,"categoria":"geologia","descripcion":"Roca porosa en el cauce","fecha":"2026-10-03"},{"id":7,"categoria":"geologia","descripcion":"Sedimento fino en la orilla","fecha":"2026-10-07"},{"id":11,"categoria":"geologia","descripcion":"Fragmento de cuarzo","fecha":"2026-10-11"}],"ids":[3,7,11]}
+┌─────────┬────┬────────────┬───────────────────────────────┬──────────────┐
+│ (index) │ id │ categoria  │ descripcion                   │ fecha        │
+├─────────┼────┼────────────┼───────────────────────────────┼──────────────┤
+│ 0       │ 3  │ 'geologia' │ 'Roca porosa en el cauce'     │ '2026-10-03' │
+│ 1       │ 7  │ 'geologia' │ 'Sedimento fino en la orilla' │ '2026-10-07' │
+│ 2       │ 11 │ 'geologia' │ 'Fragmento de cuarzo'         │ '2026-10-11' │
+└─────────┴────┴────────────┴───────────────────────────────┴──────────────┘
+
+===== Página fuera del rango =====
+Entrada: {"categoria":"flora","texto":"hojas","pagina":10,"limite":2}
+Salida: {"total":5,"pagina":10,"limite":2,"datos":[],"ids":[]}
+
+===== Sin coincidencias =====
+Entrada: {"categoria":"fauna","texto":"cuarzo"}
+Salida: {"total":0,"pagina":1,"limite":5,"datos":[],"ids":[]}
+
+===== Paginación inválida (pagina 0) =====
+Entrada: {"pagina":0}
+Rechazado -> Parámetros inválidos: pagina debe ser mayor o igual a 1
+
+===== Paginación inválida (limite 25) =====
+Entrada: {"limite":25}
+Rechazado -> Parámetros inválidos: limite debe estar entre 1 y 20
+
+===== Paginación inválida (pagina 1.5) =====
+Entrada: {"pagina":1.5}
+Rechazado -> Parámetros inválidos: pagina debe ser un número entero
+
+Conexión cerrada

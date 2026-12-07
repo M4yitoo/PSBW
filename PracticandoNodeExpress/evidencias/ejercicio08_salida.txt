@@ -1,0 +1,50 @@
+$ node ejercicio08/demo.js
+Base utilizada: ejercicio08/constelaciones.sqlite
+
+PRAGMA foreign_keys = 1
+Conteo tras la primera preparación: { constelaciones: 3, estrellas: 3 }
+Conteo tras la segunda preparación: { constelaciones: 3, estrellas: 3 }
+
+Resumen de constelaciones:
+┌─────────┬────┬─────────┬────────────────────┬─────────────────┐
+│ (index) │ id │ nombre  │ cantidad_estrellas │ promedio_brillo │
+├─────────┼────┼─────────┼────────────────────┼─────────────────┤
+│ 0       │ 1  │ 'Orion' │ 2                  │ 5               │
+│ 1       │ 2  │ 'Lira'  │ 1                  │ 8               │
+│ 2       │ 3  │ 'Cisne' │ 0                  │ null            │
+└─────────┴────┴─────────┴────────────────────┴─────────────────┘
+[{"id":1,"nombre":"Orion","cantidad_estrellas":2,"promedio_brillo":5},{"id":2,"nombre":"Lira","cantidad_estrellas":1,"promedio_brillo":8},{"id":3,"nombre":"Cisne","cantidad_estrellas":0,"promedio_brillo":null}]
+
+Constelación sin estrellas: {"id":3,"nombre":"Cisne","cantidad_estrellas":0,"promedio_brillo":null}
+
+Intentando insertar una estrella en la constelación 999...
+Error capturado: SQLITE_CONSTRAINT - SQLITE_CONSTRAINT: FOREIGN KEY constraint failed
+Filas guardadas con id 100: 0
+Conteo final: { constelaciones: 3, estrellas: 3 }
+
+Conexión cerrada
+$ node ejercicio08/demo.js   (segunda ejecución)
+Base utilizada: ejercicio08/constelaciones.sqlite
+
+PRAGMA foreign_keys = 1
+Conteo tras la primera preparación: { constelaciones: 3, estrellas: 3 }
+Conteo tras la segunda preparación: { constelaciones: 3, estrellas: 3 }
+
+Resumen de constelaciones:
+┌─────────┬────┬─────────┬────────────────────┬─────────────────┐
+│ (index) │ id │ nombre  │ cantidad_estrellas │ promedio_brillo │
+├─────────┼────┼─────────┼────────────────────┼─────────────────┤
+│ 0       │ 1  │ 'Orion' │ 2                  │ 5               │
+│ 1       │ 2  │ 'Lira'  │ 1                  │ 8               │
+│ 2       │ 3  │ 'Cisne' │ 0                  │ null            │
+└─────────┴────┴─────────┴────────────────────┴─────────────────┘
+[{"id":1,"nombre":"Orion","cantidad_estrellas":2,"promedio_brillo":5},{"id":2,"nombre":"Lira","cantidad_estrellas":1,"promedio_brillo":8},{"id":3,"nombre":"Cisne","cantidad_estrellas":0,"promedio_brillo":null}]
+
+Constelación sin estrellas: {"id":3,"nombre":"Cisne","cantidad_estrellas":0,"promedio_brillo":null}
+
+Intentando insertar una estrella en la constelación 999...
+Error capturado: SQLITE_CONSTRAINT - SQLITE_CONSTRAINT: FOREIGN KEY constraint failed
+Filas guardadas con id 100: 0
+Conteo final: { constelaciones: 3, estrellas: 3 }
+
+Conexión cerrada
